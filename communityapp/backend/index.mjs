@@ -25,6 +25,7 @@ const allowedOrigins = new Set([
     'https://communityapp1.vercel.app',
     'https://communityapp1-i73i.vercel.app',
     'https://communityapp1-frontend.vercel.app',
+    'https://community-01.netlify.app',
     ...(CORS_ORIGINS || '').split(',').map((origin) => origin.trim()).filter(Boolean),
 ])
 
