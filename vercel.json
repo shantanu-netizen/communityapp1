@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "cd communityapp/frontend && npm ci",
+  "buildCommand": "cd communityapp/frontend && npm run build",
+  "outputDirectory": "communityapp/frontend/dist",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
