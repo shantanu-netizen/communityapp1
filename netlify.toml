@@ -1,0 +1,10 @@
+[build]
+  base = "communityapp/frontend"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+# SPA fallback: only applies when no static file matches (assets under /assets/ are served as files).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
