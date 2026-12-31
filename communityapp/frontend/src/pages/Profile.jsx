@@ -40,7 +40,7 @@ export default function Profile() {
     occupation: '',
   })
 
-  const authHeaders = { Authorization: `Bearer ${token}` }
+  const authHeaders = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token])
 
   const loadProfile = useCallback(async () => {
     if (!token) return
@@ -80,7 +80,7 @@ export default function Profile() {
     } finally {
       setLoading(false)
     }
-  }, [routeUserId, routeUsername, token, navigate])//it only changes when one of those values changes.
+  }, [routeUserId, routeUsername, token, navigate, authHeaders])//it only changes when one of those values changes.
 
   useEffect(() => {
     if (!token) {

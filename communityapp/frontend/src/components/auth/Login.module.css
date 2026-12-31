@@ -1,10 +1,11 @@
 .loginPage {
     min-height: 100vh;
     display: grid;
-    grid-template-rows: 1fr 1.15fr;
-    /* align-items: center; */
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
     justify-items: center;
-    /* padding: 24px 16px; */
+    gap: 18px;
+    padding: 24px 16px;
     background: linear-gradient(135deg, #0b1220 0%, #111b2e 55%, #13274a 100%);
 }
 .leftPanel {
@@ -13,8 +14,8 @@
     justify-content: center;
     align-items: center;
     border-radius: 18px;
-    width: 55%;
-    height: 70%;
+    width: 100%;
+    min-height: 250px;
     max-width: 420px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.10);
@@ -176,6 +177,8 @@
     }
 
     .leftPanel {
+        min-height: auto;
+        margin-top: 0;
         padding: 22px 14px;
     }
 

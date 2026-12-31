@@ -35,7 +35,13 @@ export default function Home() {
             })
             setPosts(res.data?.posts || [])
           } catch (err) {
-            if (err?.response?.status === 401) navigate('/login', { replace: true })
+            if (err?.response?.status === 401) {
+              localStorage.removeItem('token')
+              localStorage.removeItem('userId')
+              localStorage.removeItem('username')
+              navigate('/login', { replace: true })
+              return
+            }
             setError(err?.response?.data?.message || 'Unable to load feed.')
           } finally {
             setLoading(false)

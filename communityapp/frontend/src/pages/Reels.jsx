@@ -4,8 +4,10 @@ import { serverUrl } from '../../config.mjs'
 import styles from './Reels.module.css'
 import HeaderNav from '../components/navs/HeaderNav'
 import ReelCommentsSheet from '../components/reels/ReelCommentsSheet'
+import { useNavigate } from 'react-router-dom'
 
 export default function Reels() {
+  const navigate = useNavigate()
   const token = localStorage.getItem('token')
   const currentUserId = localStorage.getItem('userId')
 
@@ -24,6 +26,7 @@ export default function Reels() {
   //which is commonly used in React components to create mutable references 
   const containerRef = useRef(null)
   const videoRefs = useRef({})
+  const initialLoadStarted = useRef(false)
 
   const authHeaders = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token])
 
@@ -49,12 +52,11 @@ export default function Reels() {
       setLoading(true)
       setError('')
       try {
-        const res = await axios.get(`${serverUrl}/posts`, {
+        const res = await axios.get(`${serverUrl}/reels`, {
           headers: authHeaders,
           params: { page: nextPage, limit },
         })
-       // Prevents duplicate reels when loading more pages
-        const next = pickReelsFromPosts(res.data?.posts || [])
+        const next = pickReelsFromPosts(res.data?.reels || [])
         setReels((prev) => {
           const seen = new Set(prev.map((r) => String(r._id)))
           const merged = [...prev]
@@ -63,19 +65,27 @@ export default function Reels() {
           }
           return merged
         })
-        setHasMore(next.length >= Math.max(1, Math.floor(limit / 2)))
+        setHasMore(next.length === limit)
         setPage(nextPage)
       } catch (err) {
+        if (err?.response?.status === 401) {
+          localStorage.removeItem('token')
+          localStorage.removeItem('userId')
+          localStorage.removeItem('username')
+          navigate('/login', { replace: true })
+          return
+        }
         setError(err?.response?.data?.message || 'Could not load reels.')
       } finally {
         setLoading(false)
       }
     },
-    [token, loading, hasMore, authHeaders]
+    [token, loading, hasMore, authHeaders, navigate]
   )
 
   useEffect(() => {
-    if (!token) return
+    if (!token || initialLoadStarted.current) return
+    initialLoadStarted.current = true
     loadMore(1)
   }, [token, loadMore])
 

@@ -25,7 +25,9 @@ export default function Login() {
     }
     try {
       setBusy(true)
-      const response = await axios.post(`${serverUrl}/login`, formData,{'Content-Type': 'application/json'})
+      const response = await axios.post(`${serverUrl}/login`, formData, {
+        headers: { 'Content-Type': 'application/json' },
+      })
       if(response.status === 200) {
         // Prefer token from JSON body (works with CORS); fallback to header.
         const tokenFromBody = response.data?.token
@@ -36,11 +38,16 @@ export default function Login() {
           return
         }
         localStorage.setItem('token', token)
-        let userId=response.data.user.id
-        let username=response.data.user.username
-        localStorage.setItem('userId', userId)
-        navigate(`/`)
+        const userId = response.data?.user?.id || response.data?.user?._id
+        const username = response.data?.user?.username
+        if (!userId || !username) {
+          localStorage.removeItem('token')
+          setError('Login response was missing your account details. Please try again.')
+          return
+        }
+        localStorage.setItem('userId', String(userId))
         localStorage.setItem('username', username)
+        navigate('/')
       }else{
         setError(response.data.message || 'Login failed.')
       }
@@ -68,9 +75,9 @@ export default function Login() {
       </aside>
       <main className={styles.rightPanel}>
         <h1 className={styles.loginTitle}>Login</h1>
-        <form className={styles.loginForm}>
-          <input type="email" placeholder="Email" name="email" onChange={handleChange} value={formData.email}/>
-          <input type="password" placeholder="Password" name="password" onChange={handleChange} value={formData.password}/>
+        <form className={styles.loginForm} onSubmit={handleSubmit}>
+          <input type="email" placeholder="Email" name="email" autoComplete="email" required onChange={handleChange} value={formData.email}/>
+          <input type="password" placeholder="Password" name="password" autoComplete="current-password" required onChange={handleChange} value={formData.password}/>
           {error && (
             <div className={styles.inlineError}>
               <div className={styles.inlineErrorTitle}>Couldn’t sign you in</div>
@@ -84,7 +91,7 @@ export default function Login() {
               </div>
             </div>
           )}
-          <CustomButton text={busy ? "Signing in..." : "Login"} handler={handleSubmit}/>
+          <CustomButton type="submit" text={busy ? "Signing in..." : "Login"} disabled={busy} />
         </form>
         <p className={styles.forgotRow}>
           <Link to="/forgot-password">Forgot password?</Link>

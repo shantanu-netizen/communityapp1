@@ -42,7 +42,7 @@ export default function PostButtons({
     if (post && typeof onUpdated === 'function') onUpdated(post)
   }
 
-  const authHeaders = { Authorization: `Bearer ${token}` }
+  const authHeaders = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token])
 
   const loadComments = useCallback(async () => {
     if (!postId) return
@@ -59,7 +59,7 @@ export default function PostButtons({
     } finally {
       setLoadingComments(false)
     }
-  }, [postId, token])
+  }, [postId, authHeaders])
 
   useEffect(() => {
     if (showComment && postId) {

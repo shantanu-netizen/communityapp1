@@ -59,12 +59,12 @@ export default function SignUp() {
 
       <main className={styles.rightPanel}>
         <h1 className={styles.signUpTitle}>Sign Up</h1>
-        <form className={styles.signUpForm}>
-          <input type="text" placeholder="Username" name="username" value={formData.username} onChange={handleChange} />
-          <input type="email" placeholder="Email" name="email" value={formData.email} onChange={handleChange} />
-          <input type="password" placeholder="Password" name="password" value={formData.password} onChange={handleChange} />
-          <input type="password" placeholder="Confirm Password" name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} />
-          <input type="text" placeholder="Phone Number" name="phoneNumber" value={formData.phoneNumber} onChange={handleChange} />
+        <form className={styles.signUpForm} onSubmit={handleSubmit}>
+          <input type="text" placeholder="Username" name="username" autoComplete="username" required value={formData.username} onChange={handleChange} />
+          <input type="email" placeholder="Email" name="email" autoComplete="email" required value={formData.email} onChange={handleChange} />
+          <input type="password" placeholder="Password" name="password" autoComplete="new-password" minLength={8} required value={formData.password} onChange={handleChange} />
+          <input type="password" placeholder="Confirm Password" name="confirmPassword" autoComplete="new-password" minLength={8} required value={formData.confirmPassword} onChange={handleChange} />
+          <input type="tel" placeholder="Phone Number" name="phoneNumber" autoComplete="tel" required value={formData.phoneNumber} onChange={handleChange} />
           {error && (
             <div className={styles.inlineError}>
               <div className={styles.inlineErrorTitle}>Couldn’t create account</div>
@@ -78,7 +78,7 @@ export default function SignUp() {
               </div>
             </div>
           )}
-          <CustomButton text={busy ? "Creating..." : "Sign Up"} handler={handleSubmit} />
+          <CustomButton type="submit" text={busy ? "Creating..." : "Sign Up"} disabled={busy} />
         </form>
         <p className={styles.signUpText}>
           Already have an account? <Link to="/login">Login</Link>
