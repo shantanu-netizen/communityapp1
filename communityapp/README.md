@@ -1,5 +1,8 @@
 ## Project - Tech Community App
 
+## Live Link
+-Frontend Link:https://community-01.netlify.app/signup
+-Backend Link:https://communityapp1-5.onrender.com/
 ### Key points
 - This repository is a monorepo with **frontend** (Vite + React) and **backend** (Express + MongoDB).
 - Authentication uses **Authorization header** with **Bearer JWT** for protected routes.
@@ -53,6 +56,19 @@ Create `frontend/.env`:
 ```env
 VITE_BACKEND_URL=http://localhost:8080
 ```
+
+## Deployment (Vercel + Render)
+
+The frontend can call the backend after your terminals are closed because both are
+hosted services. Configure these environment variables in their deployment
+dashboards, then redeploy both services:
+
+- **Vercel (frontend):** `VITE_BACKEND_URL=https://communityapp1-4.onrender.com`
+- **Render (backend):** `CORS_ORIGINS=https://communityapp1-msus.vercel.app`
+
+If you change your Vercel domain, update `CORS_ORIGINS` to that exact HTTPS
+domain (no trailing slash) and redeploy the backend. For local Vite development,
+`http://localhost:5173` is already allowed.
 
 ## Response
 
